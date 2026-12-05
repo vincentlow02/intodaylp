@@ -213,7 +213,6 @@ html:lang(ja) .hero-copy { font-family: Inter, "Noto Sans JP", "Hiragino Sans", 
 @media (prefers-reduced-motion: no-preference) {
   .home-hero-enter .hero-copy > *,
   .home-hero-enter .hero-window,
-  .home-reveal,
   .workflow-panel[role="tabpanel"]:not([hidden]) .workflow-window {
     animation: home-rise var(--duration-slow) var(--ease-standard) backwards;
   }
@@ -223,9 +222,6 @@ html:lang(ja) .hero-copy { font-family: Inter, "Noto Sans JP", "Hiragino Sans", 
     --entry-opacity: 0.85;
     animation-delay: 120ms;
   }
-  .home-reveal.use-case:nth-child(2) { animation-delay: 40ms; }
-  .home-reveal.use-case:nth-child(3) { animation-delay: 80ms; }
-  .home-reveal.use-case:nth-child(4) { animation-delay: 120ms; }
   .workflow-panel[role="tabpanel"]:not([hidden]) .workflow-window {
     --entry-opacity: 0.72;
     --entry-offset: 0px;
@@ -235,6 +231,22 @@ html:lang(ja) .hero-copy { font-family: Inter, "Noto Sans JP", "Hiragino Sans", 
     from {
       opacity: var(--entry-opacity, 0.65);
       transform: translateY(var(--entry-offset, var(--motion-offset)));
+    }
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page-main--home :is(.artwork, .use-case) > img,
+    .page-main--home .closing-media {
+      animation: home-scroll-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    @keyframes home-scroll-reveal {
+      from { opacity: 0.35; transform: translateY(var(--space-16)); }
+      to { opacity: 1; transform: translateY(0); }
     }
   }
 }

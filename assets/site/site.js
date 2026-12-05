@@ -1,31 +1,12 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const home = document.querySelector(".page-main--home");
 
-if (home && !reducedMotion.matches) {
+if (home && !reducedMotion.matches && !location.hash && window.scrollY === 0) {
   const hero = home.querySelector("#hero");
-  if (!location.hash && window.scrollY === 0) hero?.classList.add("home-hero-enter");
-
-  if ("IntersectionObserver" in window) {
-    const subjects = home.querySelectorAll(
-      ".philosophy .artwork, .workflow-intro, .use-case, .closing-media"
-    );
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("home-reveal");
-        reveal.unobserve(entry.target);
-      }
-    }, { rootMargin: "0px 0px -8% 0px" });
-    subjects.forEach(subject => {
-      if (subject.getBoundingClientRect().top >= window.innerHeight) reveal.observe(subject);
-    });
-    reducedMotion.addEventListener("change", event => {
-      if (!event.matches) return;
-      reveal.disconnect();
-      hero?.classList.remove("home-hero-enter");
-      subjects.forEach(subject => subject.classList.remove("home-reveal"));
-    });
-  }
+  hero?.classList.add("home-hero-enter");
+  reducedMotion.addEventListener("change", event => {
+    if (event.matches) hero?.classList.remove("home-hero-enter");
+  });
 }
 
 const heroDemo = document.querySelector("[data-hero-demo]");
