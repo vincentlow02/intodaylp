@@ -1,9 +1,38 @@
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const home = document.querySelector(".page-main--home");
+
+if (home && !reducedMotion.matches) {
+  const hero = home.querySelector("#hero");
+  if (!location.hash && window.scrollY === 0) hero?.classList.add("home-hero-enter");
+
+  if ("IntersectionObserver" in window) {
+    const subjects = home.querySelectorAll(
+      ".philosophy .artwork, .workflow-intro, .use-case, .closing-media"
+    );
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("home-reveal");
+        reveal.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    subjects.forEach(subject => {
+      if (subject.getBoundingClientRect().top >= window.innerHeight) reveal.observe(subject);
+    });
+    reducedMotion.addEventListener("change", event => {
+      if (!event.matches) return;
+      reveal.disconnect();
+      hero?.classList.remove("home-hero-enter");
+      subjects.forEach(subject => subject.classList.remove("home-reveal"));
+    });
+  }
+}
+
 const heroDemo = document.querySelector("[data-hero-demo]");
 if (heroDemo) {
   const toggle = document.querySelector("[data-hero-motion]");
   const playIcon = toggle.querySelector("[data-hero-play]");
   const pauseIcon = toggle.querySelector("[data-hero-pause]");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let wantsPlayback = !reducedMotion.matches;
   let inView = false;
 

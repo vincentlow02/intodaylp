@@ -209,6 +209,36 @@ html:lang(ja) .hero-copy { font-family: Inter, "Noto Sans JP", "Hiragino Sans", 
 }
 .hero-motion-toggle:hover .hero-motion-icon { background: var(--color-bg-surface); }
 .hero-motion-label { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero-enter .hero-copy > *,
+  .home-hero-enter .hero-window,
+  .home-reveal,
+  .workflow-panel[role="tabpanel"]:not([hidden]) .workflow-window {
+    animation: home-rise var(--duration-slow) var(--ease-standard) backwards;
+  }
+  .home-hero-enter .hero-copy > .lead { animation-delay: 55ms; }
+  .home-hero-enter .hero-copy > .actions { animation-delay: 110ms; }
+  .home-hero-enter .hero-window {
+    --entry-opacity: 0.85;
+    animation-delay: 120ms;
+  }
+  .home-reveal.use-case:nth-child(2) { animation-delay: 40ms; }
+  .home-reveal.use-case:nth-child(3) { animation-delay: 80ms; }
+  .home-reveal.use-case:nth-child(4) { animation-delay: 120ms; }
+  .workflow-panel[role="tabpanel"]:not([hidden]) .workflow-window {
+    --entry-opacity: 0.72;
+    --entry-offset: 0px;
+    animation-duration: var(--duration-gentle);
+  }
+  @keyframes home-rise {
+    from {
+      opacity: var(--entry-opacity, 0.65);
+      transform: translateY(var(--entry-offset, var(--motion-offset)));
+    }
+  }
+}
+
 .philosophy { display: grid; align-items: center; gap: var(--space-24); padding: var(--space-24); margin-block: calc(-1 * var(--space-8)); border-radius: var(--radius-xl); background: var(--color-bg-surface); }
 .philosophy .copy-stack { gap: var(--space-12); }
 .philosophy-label { font-size: var(--font-size-small); line-height: var(--line-height-small); }
